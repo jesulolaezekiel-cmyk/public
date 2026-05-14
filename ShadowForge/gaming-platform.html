@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShadowForge - Next Generation Gaming Platform</title>
+    <link rel="stylesheet" href="gaming-platform.css">
+</head>
+<body>
+    <!-- Cinematic Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-container">
+            <div class="loading-logo">
+                <div class="logo-text">SHADOW<span class="forge-accent">FORGE</span></div>
+                <div class="logo-subtext">GAMING PLATFORM</div>
+            </div>
+            
+            <div class="loading-car">
+                <svg viewBox="0 0 200 100" width="200" height="100">
+                    <!-- Sports Car Silhouette -->
+                    <path d="M 20 60 L 40 50 L 60 45 L 100 40 L 140 45 L 160 50 L 180 60 L 175 70 L 25 70 Z" 
+                          fill="none" stroke="#ff0033" stroke-width="2" opacity="0.7"/>
+                    <circle cx="50" cy="75" r="8" fill="#ff0033"/>
+                    <circle cx="150" cy="75" r="8" fill="#ff0033"/>
+                </svg>
+            </div>
+
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+            
+            <div class="loading-text">
+                <span>ENTERING SHADOWFORGE</span>
+                <div class="loading-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Smoke Effects -->
+            <div class="smoke-effect"></div>
+            <div class="smoke-effect" style="animation-delay: 0.5s;"></div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/ShadowForge-Logo.png" alt="ShadowForge" class="logo-image">
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#racing" class="nav-link">Racing</a></li>
+                <li><a href="#multiplayer" class="nav-link">Multiplayer</a></li>
+                <li><a href="#action" class="nav-link">Action</a></li>
+                <li><a href="#leaderboard" class="nav-link">Leaderboard</a></li>
+                <li><a href="#news" class="nav-link">News</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search games...">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <button class="music-toggle" id="musicToggle" title="Toggle Music">🔊</button>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-car-image"></div>
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                ENTER THE<br><span class="glow-text">SHADOW</span>
+            </h1>
+            <p class="hero-subtitle">Built in Shadows. Forged in Speed.</p>
+
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Play Now</button>
+                <button class="btn btn-secondary">Explore Games</button>
+            </div>
+
+            <!-- Particle Animation -->
+            <div class="particle-container">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Active Players</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Games</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15M+</div>
+                <div class="stat-label">Total Races</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section id="featured" class="featured-games">
+        <div class="section-header">
+            <h2 class="section-title">Featured Games</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="games-grid">
+            <!-- Racing Games -->
+            <div class="game-card racing-card">
+                <div class="game-image">
+                    <div class="game-thumbnail racing-img"></div>
+                    <div class="game-overlay">
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <div class="game-category">Racing</div>
+                    <h3>Urban Circuit</h3>
+                    <div class="game-rating">⭐⭐⭐⭐⭐ (2.4K)</div>
+                    <div class="game-stats">
+                        <span class="stat">MP: 8</span>
+                        <span class="stat">HC: 12</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card racing-card">
+                <div class="game-image">
+                    <div class="game-thumbnail racing-img"></div>
+                    <div class="game-overlay">
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <div class="game-category">Racing</div>
+                    <h3>Neon Drift Kings</h3>
+                    <div class="game-rating">⭐⭐⭐⭐⭐ (3.1K)</div>
+                    <div class="game-stats">
+                        <span class="stat">MP: 12</span>
+                        <span class="stat">HC: 25</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card racing-card">
+                <div class="game-image">
+                    <div class="game-thumbnail racing-img"></div>
+                    <div class="game-overlay">
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <div class="game-category">Racing</div>
+                    <h3>Street Legend</h3>
+                    <div class="game-rating">⭐⭐⭐⭐☆ (1.8K)</div>
+                    <div class="game-stats">
+                        <span class="stat">MP: 6</span>
+                        <span class="stat">HC: 18</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multiplayer Games -->
+            <div class="game-card multiplayer-card">
+                <div class="game-image">
+                    <div class="game-thumbnail multiplayer-img"></div>
+                    <div class="game-overlay">
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <div class="game-category">Multiplayer</div>
+                    <h3>Apex Arena</h3>
+                    <div class="game-rating">⭐⭐⭐⭐⭐ (5.2K)</div>
+                    <div class="game-stats">
+                        <span class="stat">Players: 100</span>
+                        <span class="stat">Squads</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Games -->
+            <div class="game-card action-card">
+                <div class="game-image">
+                    <div class="game-thumbnail action-img"></div>
+                    <div class="game-overlay">
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <div class="game-category">Action</div>
+                    <h3>Cyber Assault</h3>
+                    <div class="game-rating">⭐⭐⭐⭐⭐ (4.8K)</div>
+                    <div class="game-stats">
+                        <span class="stat">SP: 12h</span>
+                        <span class="stat">MP: 32</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arcade Game -->
+            <div class="game-card arcade-card">
+                <div class="game-image">
+                    <div class="game-thumbnail arcade-img"></div>
+                    <div class="game-overlay">
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <div class="game-category">Arcade</div>
+                    <h3>Retro Blitz</h3>
+                    <div class="game-rating">⭐⭐⭐⭐⭐ (2.3K)</div>
+                    <div class="game-stats">
+                        <span class="stat">Score: Infinite</span>
+                        <span class="stat">Fast Paced</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card racing-card">
+                <div class="game-image">
+                    <div class="game-thumbnail racing-img"></div>
+                    <div class="game-overlay">
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <div class="game-category">Racing</div>
+                    <h3>Mountain Rush</h3>
+                    <div class="game-rating">⭐⭐⭐⭐☆ (1.5K)</div>
+                    <div class="game-stats">
+                        <span class="stat">MP: 4</span>
+                        <span class="stat">HC: 30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card multiplayer-card">
+                <div class="game-image">
+                    <div class="game-thumbnail multiplayer-img"></div>
+                    <div class="game-overlay">
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <div class="game-category">Multiplayer</div>
+                    <h3>Team Conquest</h3>
+                    <div class="game-rating">⭐⭐⭐⭐⭐ (3.9K)</div>
+                    <div class="game-stats">
+                        <span class="stat">5v5</span>
+                        <span class="stat">Competitive</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Racing Showcase Section -->
+    <section id="racing" class="racing-showcase">
+        <div class="showcase-container">
+            <div class="showcase-left">
+                <h2 class="showcase-title">Ultimate Racing Experience</h2>
+                <p class="showcase-subtitle">Master the art of speed and precision</p>
+
+                <div class="car-showcase">
+                    <div class="car-model"></div>
+                    <div class="speedometer">
+                        <svg viewBox="0 0 200 200" width="200" height="200">
+                            <circle cx="100" cy="100" r="95" fill="none" stroke="#333" stroke-width="2"/>
+                            <circle cx="100" cy="100" r="85" fill="none" stroke="#ff0033" stroke-width="1" opacity="0.3"/>
+                            
+                            <!-- Speed Numbers -->
+                            <text x="100" y="35" text-anchor="middle" fill="#999" font-size="12">0</text>
+                            <text x="165" y="105" text-anchor="middle" fill="#999" font-size="12">200</text>
+                            <text x="100" y="170" text-anchor="middle" fill="#999" font-size="12">MAX</text>
+                            <text x="35" y="105" text-anchor="middle" fill="#999" font-size="12">50</text>
+                            
+                            <!-- Needle -->
+                            <line x1="100" y1="100" x2="130" y2="50" stroke="#ff0033" stroke-width="3" 
+                                  class="speedometer-needle"/>
+                            <circle cx="100" cy="100" r="6" fill="#ff0033"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="racing-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">385 km/h</div>
+                        <div class="stat-desc">Top Speed</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">0-100 km/h</div>
+                        <div class="stat-desc">In 2.4 Seconds</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">12 Tracks</div>
+                        <div class="stat-desc">Racing Circuits</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-neon" id="engineSound">🔊 Engine Sound</button>
+            </div>
+
+            <div class="showcase-right">
+                <div class="nitro-boost">
+                    <div class="nitro-bar">
+                        <div class="nitro-fill"></div>
+                    </div>
+                    <div class="nitro-label">NITRO</div>
+                </div>
+
+                <div class="race-info">
+                    <div class="info-card">
+                        <h4>Drift Masters</h4>
+                        <p>Perfect your drifting skills on urban circuits</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Speed Challenges</h4>
+                        <p>Push your limits on extreme tracks</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Multiplayer Races</h4>
+                        <p>Compete with players worldwide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Categories Section -->
+    <section id="categories" class="categories">
+        <div class="section-header">
+            <h2 class="section-title">Game Categories</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="categories-grid">
+            <div class="category-card racing">
+                <div class="category-icon">🏎️</div>
+                <h3>Racing</h3>
+                <p>High-speed action on stunning tracks</p>
+                <div class="category-games">42 Games</div>
+            </div>
+
+            <div class="category-card multiplayer">
+                <div class="category-icon">👥</div>
+                <h3>Multiplayer</h3>
+                <p>Compete with players around the world</p>
+                <div class="category-games">38 Games</div>
+            </div>
+
+            <div class="category-card action">
+                <div class="category-icon">💥</div>
+                <h3>Action</h3>
+                <p>Intense combat and adrenaline rushes</p>
+                <div class="category-games">56 Games</div>
+            </div>
+
+            <div class="category-card arcade">
+                <div class="category-icon">🕹️</div>
+                <h3>Arcade</h3>
+                <p>Classic retro gaming experiences</p>
+                <div class="category-games">34 Games</div>
+            </div>
+
+            <div class="category-card drift">
+                <div class="category-icon">⚡</div>
+                <h3>Drift Challenge</h3>
+                <p>Master advanced drifting techniques</p>
+                <div class="category-games">12 Games</div>
+            </div>
+
+            <div class="category-card street">
+                <div class="category-icon">🌃</div>
+                <h3>Street Racing</h3>
+                <p>Underground racing culture unleashed</p>
+                <div class="category-games">18 Games</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard" class="leaderboard-section">
+        <div class="section-header">
+            <h2 class="section-title">Global Leaderboard</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="leaderboard-container">
+            <div class="leaderboard-filters">
+                <button class="filter-btn active" data-filter="global">Global</button>
+                <button class="filter-btn" data-filter="weekly">This Week</button>
+                <button class="filter-btn" data-filter="monthly">This Month</button>
+            </div>
+
+            <div class="leaderboard-table">
+                <div class="leaderboard-row header">
+                    <div class="rank-col">Rank</div>
+                    <div class="player-col">Player</div>
+                    <div class="game-col">Game</div>
+                    <div class="score-col">Score</div>
+                    <div class="xp-col">XP</div>
+                </div>
+
+                <div class="leaderboard-row rank-1">
+                    <div class="rank-col">
+                        <span class="rank-badge">🥇</span>
+                        <span class="rank-num">1</span>
+                    </div>
+                    <div class="player-col">
+                        <div class="player-avatar">S</div>
+                        <div class="player-name">ShadowRacer_7</div>
+                    </div>
+                    <div class="game-col">Neon Drift Kings</div>
+                    <div class="score-col">985,450</div>
+                    <div class="xp-col">
+                        <div class="xp-bar">
+                            <div class="xp-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-row rank-2">
+                    <div class="rank-col">
+                        <span class="rank-badge">🥈</span>
+                        <span class="rank-num">2</span>
+                    </div>
+                    <div class="player-col">
+                        <div class="player-avatar">F</div>
+                        <div class="player-name">FastBlade_Pro</div>
+                    </div>
+                    <div class="game-col">Urban Circuit</div>
+                    <div class="score-col">912,340</div>
+                    <div class="xp-col">
+                        <div class="xp-bar">
+                            <div class="xp-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-row rank-3">
+                    <div class="rank-col">
+                        <span class="rank-badge">🥉</span>
+                        <span class="rank-num">3</span>
+                    </div>
+                    <div class="player-col">
+                        <div class="player-avatar">N</div>
+                        <div class="player-name">NitroKing_88</div>
+                    </div>
+                    <div class="game-col">Street Legend</div>
+                    <div class="score-col">875,220</div>
+                    <div class="xp-col">
+                        <div class="xp-bar">
+                            <div class="xp-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-row">
+                    <div class="rank-col">
+                        <span class="rank-num">4</span>
+                    </div>
+                    <div class="player-col">
+                        <div class="player-avatar">C</div>
+                        <div class="player-name">CyberGhost_12</div>
+                    </div>
+                    <div class="game-col">Apex Arena</div>
+                    <div class="score-col">845,100</div>
+                    <div class="xp-col">
+                        <div class="xp-bar">
+                            <div class="xp-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-row">
+                    <div class="rank-col">
+                        <span class="rank-num">5</span>
+                    </div>
+                    <div class="player-col">
+                        <div class="player-avatar">T</div>
+                        <div class="player-name">TurboThunder_9</div>
+                    </div>
+                    <div class="game-col">Mountain Rush</div>
+                    <div class="score-col">812,890</div>
+                    <div class="xp-col">
+                        <div class="xp-bar">
+                            <div class="xp-fill" style="width: 82%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="news-section">
+        <div class="section-header">
+            <h2 class="section-title">Latest News</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="news-grid">
+            <div class="news-card featured">
+                <div class="news-image news-img-1"></div>
+                <div class="news-content">
+                    <div class="news-date">May 13, 2026</div>
+                    <h3>New Racing Season Starts Tomorrow!</h3>
+                    <p>Get ready for the most intense racing season yet. New tracks, new cars, and exclusive rewards await you in the ultimate championship.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image news-img-2"></div>
+                <div class="news-content">
+                    <div class="news-date">May 10, 2026</div>
+                    <h3>ShadowForge Tournament Announced</h3>
+                    <p>The biggest esports event of the year is coming. Prize pool of $500,000 and spots for the best players worldwide.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image news-img-3"></div>
+                <div class="news-content">
+                    <div class="news-date">May 8, 2026</div>
+                    <h3>New DLC: Cyber Circuit Pack</h3>
+                    <p>Experience futuristic racing like never before with our brand new Cyber Circuit Pack featuring 5 new tracks and 3 legendary cars.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image news-img-4"></div>
+                <div class="news-content">
+                    <div class="news-date">May 5, 2026</div>
+                    <h3>Developer Interview: Behind the Scenes</h3>
+                    <p>Learn how our team creates the most immersive racing experiences. Exclusive interview with the ShadowForge creative director.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image news-img-5"></div>
+                <div class="news-content">
+                    <div class="news-date">May 1, 2026</div>
+                    <h3>Performance Update v2.5 Live Now</h3>
+                    <p>Experience smoother gameplay with our latest optimization update. 60% faster load times and improved graphics quality.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image news-img-6"></div>
+                <div class="news-content">
+                    <div class="news-date">April 28, 2026</div>
+                    <h3>Community Spotlight: Racing Legend</h3>
+                    <p>Meet the players who are pushing the boundaries of ShadowForge. Stories of determination, skill, and passion.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-form">
+                <h3>Send us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon discord" title="Discord">💬</a>
+                    <a href="#" class="social-icon twitter" title="Twitter">𝕏</a>
+                    <a href="#" class="social-icon youtube" title="YouTube">▶️</a>
+                    <a href="#" class="social-icon twitch" title="Twitch">📺</a>
+                </div>
+
+                <div class="contact-details">
+                    <div class="detail-item">
+                        <strong>Email:</strong>
+                        <p>support@shadowforge.gg</p>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Discord:</strong>
+                        <p>Join our community server</p>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Support Hours:</strong>
+                        <p>24/7 Available</p>
+                    </div>
+                </div>
+
+                <div class="map-placeholder">
+                    <div class="map-text">Gaming Headquarters</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top"></div>
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="assets/ShadowForge-Logo.png" alt="ShadowForge" class="footer-logo-image">
+                </div>
+                <p>Next Generation Gaming Platform</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#racing">Racing</a></li>
+                    <li><a href="#categories">Games</a></li>
+                    <li><a href="#leaderboard">Leaderboard</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">Twitch</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookies</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 ShadowForge. All rights reserved. | Built with passion for gaming.</p>
+        </div>
+    </footer>
+
+    <!-- Audio for engine sound and background music -->
+    <audio id="backgroundMusic" loop>
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+
+    <script src="gaming-platform.js"></script>
+</body>
+</html>

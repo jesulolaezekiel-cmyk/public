@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShadowForge - Racing Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/garage.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="screen">
+        <img src="assets/images/Shadow Foge Image.png" alt="ShadowForge Background" class="splash-bg">
+        <div class="splash-overlay"></div>
+        <div class="splash-container">
+            <h1 class="splash-logo">SHADOW<span>FORGE</span></h1>
+            <p class="splash-tagline">Slant the game, bend your phone</p>
+            <div class="loading-bar">
+                <div id="splashProgress" class="progress"></div>
+            </div>
+            <p id="splashPercent" class="loading-percent">1%</p>
+            <p id="splashText" class="loading-text">Preparing Engines...</p>
+        </div>
+    </div>
+
+    <!-- New Garage Home Page -->
+    <div id="mainMenu" class="screen hidden garage-screen">
+        <!-- Header -->
+        <header class="garage-header">
+            <div class="header-left">
+                <button class="exit-btn" onclick="backToMenu()">
+                    <span class="arrow">❮</span> EXIT
+                </button>
+                <div class="header-divider"></div>
+                <div class="garage-title">SHADOW<span>FORGE</span></div>
+            </div>
+            <div class="header-right">
+                <div class="currency-group">
+                    <div class="currency-display star">
+                        <span class="icon">⭐</span>
+                        <span class="amount">05.8K</span>
+                        <span class="plus">+</span>
+                    </div>
+                    <div class="currency-display gold">
+                        <span class="icon">🪙</span>
+                        <span class="amount">10.5K</span>
+                        <span class="plus">+</span>
+                    </div>
+                </div>
+                <button class="settings-mini-btn" onclick="goToSettings()">⚙</button>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="garage-main">
+            <!-- Left Actions Sidebar -->
+            <aside class="sidebar-actions left">
+                <div class="action-card spin-wheel" onclick="openSpinWheel()">
+                    <div class="card-icon">🎡</div>
+                    <span>SPIN WHEEL</span>
+                </div>
+                <div class="action-card daily-reward" onclick="openDailyRewards()">
+                    <div class="card-icon">🎁</div>
+                    <span>DAILY REWARD</span>
+                </div>
+            </aside>
+            <!-- Stats -->
+            <section class="stats-panel">
+                <div class="car-header-row">
+                    <h2 id="carName" class="car-name-display">FERRARI 458</h2>
+                    <span id="carClass" class="car-class-badge">CLASS S</span>
+                </div>
+                <div class="stats-list">
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <span class="stat-label">🏎 TURBO</span>
+                            <span id="statTurboValue" class="stat-value">60%</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <div id="statTurboBar" class="stat-bar-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <span class="stat-label">🎡 GRIP</span>
+                            <span id="statGripValue" class="stat-value">70%</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <div id="statGripBar" class="stat-bar-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <span class="stat-label">💿 BRAKES</span>
+                            <span id="statBrakesValue" class="stat-value">65%</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <div id="statBrakesBar" class="stat-bar-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <span class="stat-label">⚙ ENGINE</span>
+                            <span id="statEngineValue" class="stat-value">40%</span>
+                        </div>
+                        <div class="stat-bar-container">
+                            <div id="statEngineBar" class="stat-bar-fill" style="width: 40%"></div>
+                        </div>
+                </div>
+            </section>
+
+            <!-- Preview -->
+            <section class="display-area">
+                <button class="nav-chevron prev" onclick="cycleCar(-1)">«</button>
+                <img id="mainCarImg" src="assets/images/ferrari_458.png" alt="Car Preview" class="main-car-preview">
+                <button class="nav-chevron next" onclick="cycleCar(1)">»</button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="garage-footer">
+            <div class="footer-bottom-nav">
+                <button class="nav-item"><span class="icon">⭐</span> RATE US</button>
+                <button class="nav-item"><span class="icon">🏆</span> ACHIEVEMENTS</button>
+                <button class="nav-item"><span class="icon">🛡</span> PRIVACY</button>
+                <button class="nav-item"><span class="icon">➕</span> MORE GAMES</button>
+            </div>
+            
+            <div class="garage-controls">
+                <div class="car-thumbnails" id="carThumbnails">
+                    <!-- Populated by JS -->
+                </div>
+                <button class="play-btn-large" onclick="startSinglePlayer()">
+                    PLAY <span class="icon">»</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Shop Screen -->
+    <div id="shop" class="screen hidden garage-screen">
+        <header class="garage-header">
+            <div class="header-left">
+                <button class="exit-btn" onclick="backToMenu()">❮ EXIT</button>
+                <div class="header-divider"></div>
+                <div class="garage-title">AUTO<span>MARKET</span></div>
+            </div>
+            <div class="header-right">
+                <div class="currency-group">
+                    <div class="currency-display star">
+                        <span class="icon">⭐</span>
+                        <span class="amount">05.8K</span>
+                    </div>
+                    <div class="currency-display gold">
+                        <span class="icon">🪙</span>
+                        <span class="amount">10.5K</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="shop-container">
+            <nav class="shop-tabs">
+                <button class="shop-tab active" onclick="filterShop('ALL')">ALL</button>
+                <button class="shop-tab" onclick="filterShop('TUNER')">TUNER</button>
+                <button class="shop-tab" onclick="filterShop('EXOTIC')">EXOTIC</button>
+                <button class="shop-tab" onclick="filterShop('MUSCLE')">MUSCLE</button>
+                <button class="shop-tab" onclick="filterShop('LUXURY')">LUXURY</button>
+            </nav>
+            
+            <div class="shop-grid" id="shopGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode Selection -->
+    <div id="modeSelection" class="screen hidden garage-screen">
+        <header class="garage-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="backToMenu()">❮</button>
+                <div class="garage-title">SELECT MODE</div>
+            </div>
+        </header>
+
+        <div class="mode-selection-container">
+            <div class="mode-grid">
+                <div class="mode-card mission" onclick="startCampaign()">
+                    <div class="mode-overlay"></div>
+                    <div class="mode-info">
+                        <h3>MISSIONS</h3>
+                        <p>Progress through the ShadowForge underground circuit.</p>
+                        <span class="status">24 MISSIONS AVAILABLE</span>
+                    </div>
+                </div>
+                <div class="mode-card multiplayer" onclick="goToMultiplayer()">
+                    <div class="mode-overlay"></div>
+                    <div class="mode-info">
+                        <h3>MULTIPLAYER</h3>
+                        <p>Race against pilots from around the world.</p>
+                        <span class="status">1,248 PILOTS ONLINE</span>
+                    </div>
+                </div>
+                <div class="mode-card freerace" onclick="startFreeRace()">
+                    <div class="mode-overlay"></div>
+                    <div class="mode-info">
+                        <h3>FREE RACE</h3>
+                        <p>Customize your experience on any unlocked track.</p>
+                        <span class="status">UNLIMITED RUNS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location/Track Selection -->
+    <div id="trackSelection" class="screen hidden garage-screen">
+        <header class="garage-header">
+            <div class="header-left">
+                <button class="exit-btn" onclick="backToMode()">❮ BACK</button>
+                <div class="header-divider"></div>
+                <div class="garage-title">WORLD<span>TOUR</span></div>
+            </div>
+            <div class="header-right">
+                <div class="currency-group">
+                    <div class="currency-display star">
+                        <span class="icon">⭐</span>
+                        <span class="amount">05.8K</span>
+                    </div>
+                    <div class="currency-display gold">
+                        <span class="icon">🪙</span>
+                        <span class="amount">10.5K</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="location-selection-container">
+            <div id="trackList" class="location-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Car Customization Garage -->
+    <div id="garage" class="screen hidden">
+        <div class="garage-container">
+            <h2>Car Garage</h2>
+            <div class="garage-grid">
+                <div class="car-display">
+                    <canvas id="carPreview" width="300" height="300"></canvas>
+                </div>
+                <div class="customization-panel">
+                    <div class="customize-section">
+                        <h3>Car Model</h3>
+                        <select id="carModel" onchange="updateCarPreview()">
+                            <option value="sport">Sport</option>
+                            <option value="truck">Truck</option>
+                            <option value="suv">SUV</option>
+                            <option value="formula">Formula</option>
+                        </select>
+                    </div>
+                    <div class="customize-section">
+                        <h3>Color</h3>
+                        <input type="color" id="carColor" value="#ff0000" onchange="updateCarPreview()">
+                    </div>
+                    <div class="customize-section">
+                        <h3>Performance Upgrades</h3>
+                        <label><input type="checkbox" class="upgrade"> Engine Boost</label>
+                        <label><input type="checkbox" class="upgrade"> Turbo</label>
+                        <label><input type="checkbox" class="upgrade"> Suspension</label>
+                        <label><input type="checkbox" class="upgrade"> Nitrous</label>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveCarSetup()">Save Setup</button>
+                    <button class="btn btn-back" onclick="backToMenu()">← Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div id="leaderboard" class="screen hidden">
+        <div class="leaderboard-container">
+            <h2>Global Leaderboard</h2>
+            <div class="leaderboard-filters">
+                <select id="leaderboardTrack" onchange="updateLeaderboard()">
+                    <option value="all">All Tracks</option>
+                    <option value="track1">City Streets</option>
+                    <option value="track2">Mountain Pass</option>
+                    <option value="track3">Desert Highway</option>
+                </select>
+                <select id="leaderboardMode" onchange="updateLeaderboard()">
+                    <option value="all">All Modes</option>
+                    <option value="race">Race</option>
+                    <option value="timeattack">Time Attack</option>
+                </select>
+            </div>
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Track</th>
+                        <th>Time</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                    <!-- Populated by JavaScript -->
+                </tbody>
+            </table>
+            <button class="btn btn-back" onclick="backToMenu()">← Back</button>
+        </div>
+    </div>
+
+    <!-- Multiplayer Lobby -->
+    <div id="multiplayerLobby" class="screen hidden">
+        <div class="lobby-container">
+            <h2>Multiplayer Lobby</h2>
+            <div class="lobby-content">
+                <div class="rooms-list">
+                    <h3>Available Rooms</h3>
+                    <div id="roomsList" class="rooms-grid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    <button class="btn btn-primary" onclick="createRoom()">Create Room</button>
+                </div>
+                <div class="player-info">
+                    <h3>Your Profile</h3>
+                    <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+                    <p>Total Wins: <span id="totalWins">0</span></p>
+                    <p>Win Rate: <span id="winRate">0</span>%</p>
+                </div>
+            </div>
+            <button class="btn btn-back" onclick="backToMenu()">← Back</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen hidden">
+        <div id="threeCanvasContainer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"></div>
+        <button class="pause-btn" onclick="togglePause()" style="z-index: 10;">⏸ Pause</button>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pauseMenu" class="overlay hidden">
+        <div class="pause-container">
+            <h2>Paused</h2>
+            <button class="btn btn-primary" onclick="togglePause()">Resume</button>
+            <button class="btn btn-secondary" onclick="returnToMenu()">Return to Menu</button>
+            <button class="btn btn-tertiary" onclick="goToSettings()">Settings</button>
+        </div>
+    </div>
+
+    <!-- Race Results Screen -->
+    <div id="resultsScreen" class="screen hidden">
+        <div class="results-container">
+            <h2 id="resultTitle">Race Finished!</h2>
+            <div id="resultsContent" class="results-content">
+                <!-- Populated by JavaScript -->
+            </div>
+            <button class="btn btn-primary" onclick="backToMenu()">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="screen hidden">
+        <div class="settings-container">
+            <h2>Settings</h2>
+            <div class="settings-group">
+                <h3>Audio</h3>
+                <label>Master Volume: <input type="range" min="0" max="100" value="80" id="masterVolume" onchange="updateSettings()"></label>
+                <label>Music Volume: <input type="range" min="0" max="100" value="60" id="musicVolume" onchange="updateSettings()"></label>
+                <label>SFX Volume: <input type="range" min="0" max="100" value="80" id="sfxVolume" onchange="updateSettings()"></label>
+            </div>
+            <div class="settings-group">
+                <h3>Graphics</h3>
+                <label><input type="checkbox" id="shadowsEnabled" onchange="updateSettings()"> Shadows</label>
+                <label><input type="checkbox" id="particlesEnabled" onchange="updateSettings()" checked> Particle Effects</label>
+                <label>Difficulty: 
+                    <select id="difficulty" onchange="updateSettings()">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </label>
+            </div>
+            <div class="settings-group">
+                <h3>Controls</h3>
+                <label>Steering: 
+                    <select id="steeringMode" onchange="updateSettings()">
+                        <option value="keyboard" selected>Keyboard (Arrow Keys)</option>
+                        <option value="wasd">WASD</option>
+                        <option value="gamepad">Gamepad</option>
+                    </select>
+                </label>
+            </div>
+            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+            <button class="btn btn-back" onclick="backToMenu()">← Back</button>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen hidden">
+        <div class="loading-container">
+            <h2>Loading...</h2>
+            <div class="loading-bar">
+                <div id="loadingProgress" class="progress"></div>
+            </div>
+            <p id="loadingText">Initializing game...</p>
+        </div>
+    </div>
+
+    <!-- New High-Fidelity Game Elements -->
+    <div id="raceLoadingScreen" style="display: none;">
+        <div class="loading-bg-effects">
+            <div class="road-line" style="left: 45%;"></div>
+            <div class="road-line" style="left: 55%;"></div>
+            <div class="road-line" style="left: 50%; animation-delay: 0.2s;"></div>
+        </div>
+        <div class="spinning-tire">
+            <div class="rim-spokes"></div>
+        </div>
+        <div class="speedo-loading">
+            <div class="speedo-needle"></div>
+        </div>
+        <div class="loading-info">
+            <h2 class="loading-title">PREPARING ENGINES...</h2>
+            <div class="loading-bar-container">
+                <div id="raceLoadProgress" class="loading-bar-fill"></div>
+            </div>
+            <p id="raceLoadStatus" class="loading-status">INITIALIZING SYSTEMS...</p>
+        </div>
+    </div>
+
+    <div id="gameHUD">
+        <div class="hud-top-row">
+            <div class="minimap-container">
+                <!-- Minimap Canvas will be here -->
+                <canvas id="minimapCanvas" width="180" height="180"></canvas>
+            </div>
+            <div class="telemetry-container">
+                <div class="speed-meter">
+                    <span id="speedValue">0</span>
+                    <span class="speed-unit">KM/H</span>
+                </div>
+                <div class="nitro-bar-container">
+                    <div id="nitroFill" class="nitro-fill"></div>
+                </div>
+                <div class="race-stats">
+                    <span id="playerRank">1ST</span> / <span id="totalPlayers">15</span>
+                    &nbsp;|&nbsp;
+                    LAP <span id="currentLap">1</span>/3
+                </div>
+            </div>
+        </div>
+
+        <div class="special-btns">
+            <button id="cameraModeBtn" class="cam-btn">CAM</button>
+            <div id="nitroActionBtn" class="nitro-btn">NOS</div>
+            <div class="control-btn" id="driftActionBtn" style="font-size: 1.2rem; background: var(--neon-purple);">DRIFT</div>
+        </div>
+
+        <div class="hud-controls">
+            <div class="steering-buttons">
+                <div class="control-btn" id="steerLeftBtn">◀</div>
+                <div class="control-btn" id="steerRightBtn">▶</div>
+            </div>
+            <div class="pedal-group">
+                <div class="pedal-btn brake" id="brakePedal">
+                    <span>BRAKE</span>
+                    <div style="font-size: 2rem;">⬂</div>
+                </div>
+                <div class="pedal-btn accelerate" id="gasPedal">
+                    <span>GAS</span>
+                    <div style="font-size: 3rem;">⬏</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="countdownOverlay" class="countdown-overlay">3</div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/car.js"></script>
+    <script src="js/track.js"></script>
+    <script src="js/gameEngine.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/multiplayer.js"></script>
+    <script src="js/leaderboard.js"></script>
+    <script src="js/three-engine.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

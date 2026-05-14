@@ -1,0 +1,378 @@
+/* Game UI & HUD Styling - ShadowForge */
+:root {
+    --neon-blue: #00f3ff;
+    --neon-purple: #bc13fe;
+    --neon-red: #ff003c;
+    --neon-orange: #ff8a00;
+    --glass-bg: rgba(0, 0, 0, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Loading Screen AAA */
+#raceLoadingScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+}
+
+.loading-bg-effects {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.road-line {
+    position: absolute;
+    width: 4px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.2);
+    left: 50%;
+    top: -150px;
+    transform: translateX(-50%);
+    animation: roadMove 0.5s linear infinite;
+}
+
+@keyframes roadMove {
+    0% { top: -150px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 110%; opacity: 0; }
+}
+
+.spinning-tire {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    border: 15px solid #222;
+    border-radius: 50%;
+    margin-bottom: 40px;
+    z-index: 2;
+    box-shadow: 0 0 50px rgba(0, 243, 255, 0.3);
+    animation: tireSpin 0.3s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinning-tire::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 5px dashed var(--neon-blue);
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.rim-spokes {
+    width: 100%;
+    height: 100%;
+    background: repeating-conic-gradient(#111 0% 10%, #333 10% 20%);
+    border-radius: 50%;
+}
+
+@keyframes tireSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.speedo-loading {
+    position: absolute;
+    bottom: 100px;
+    right: 100px;
+    width: 200px;
+    height: 200px;
+    z-index: 2;
+}
+
+.speedo-needle {
+    width: 4px;
+    height: 80px;
+    background: var(--neon-red);
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: rotate(-120deg);
+    animation: revSpeed 2s ease-in-out infinite;
+    box-shadow: 0 0 15px var(--neon-red);
+}
+
+@keyframes revSpeed {
+    0%, 100% { transform: rotate(-120deg); }
+    50% { transform: rotate(120deg); }
+}
+
+.loading-info {
+    text-align: center;
+    z-index: 3;
+    color: #fff;
+}
+
+.loading-title {
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+    color: var(--neon-blue);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+.loading-bar-container {
+    width: 400px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+    box-shadow: 0 0 20px var(--neon-blue);
+    transition: width 0.3s ease;
+}
+
+.pause-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 0, 60, 0.2);
+    border: 2px solid var(--neon-red);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+    z-index: 100;
+}
+
+.pause-btn:hover {
+    background: var(--neon-red);
+    box-shadow: 0 0 20px var(--neon-red);
+}
+
+.loading-status {
+    font-size: 0.9rem;
+    color: #888;
+    letter-spacing: 2px;
+}
+
+/* HUD Styling */
+#gameHUD {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    padding: 30px;
+}
+
+#gameHUD.active {
+    display: flex;
+    opacity: 1;
+}
+
+.hud-top-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.minimap-container {
+    width: 180px;
+    height: 180px;
+    background: var(--glass-bg);
+    border: 2px solid var(--neon-blue);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.telemetry-container {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.speed-meter {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    display: flex;
+    align-items: baseline;
+}
+
+.speed-unit {
+    font-size: 1rem;
+    color: var(--neon-blue);
+    margin-left: 5px;
+}
+
+.nitro-bar-container {
+    width: 250px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-top: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nitro-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #00f3ff, #bc13fe);
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.race-stats {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: #fff;
+    font-weight: 700;
+    background: var(--glass-bg);
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+}
+
+/* Controls */
+.hud-controls {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: auto;
+}
+
+.steering-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.control-btn {
+    width: 90px;
+    height: 90px;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 2rem;
+    backdrop-filter: blur(10px);
+    transition: 0.2s;
+    user-select: none;
+    cursor: pointer;
+}
+
+.control-btn:active {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px var(--neon-blue);
+    transform: scale(0.95);
+}
+
+.pedal-group {
+    display: flex;
+    gap: 20px;
+}
+
+.pedal-btn {
+    width: 110px;
+    height: 180px;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.8rem;
+    backdrop-filter: blur(10px);
+    transition: 0.2s;
+}
+
+.pedal-btn.accelerate { border-bottom: 5px solid var(--neon-blue); }
+.pedal-btn.brake { border-bottom: 5px solid var(--neon-red); }
+
+.pedal-btn:active {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(5px);
+}
+
+.special-btns {
+    position: absolute;
+    bottom: 220px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nitro-btn {
+    width: 70px;
+    height: 70px;
+    background: var(--neon-orange);
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px var(--neon-orange);
+    cursor: pointer;
+}
+
+/* Countdown */
+.countdown-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 15rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 50px var(--neon-blue);
+    z-index: 1001;
+    pointer-events: none;
+    display: none;
+}
+
+.countdown-overlay.active {
+    display: block;
+    animation: countdownScale 1s ease-out infinite;
+}
+
+@keyframes countdownScale {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}

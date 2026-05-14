@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShadowForge Racing Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Inter', sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Loading Screen */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #loadingScreen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-logo {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 30px rgba(100, 200, 255, 0.6);
+            animation: logoGlow 2s ease-in-out infinite;
+        }
+
+        .loading-logo span {
+            color: #64c8ff;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(100, 200, 255, 0.4); }
+            50% { text-shadow: 0 0 40px rgba(100, 200, 255, 0.8); }
+        }
+
+        .loading-bar-container {
+            width: 300px;
+            height: 8px;
+            background: rgba(100, 200, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 2rem 0;
+            border: 1px solid rgba(100, 200, 255, 0.3);
+        }
+
+        .loading-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #64c8ff, #00ff88);
+            width: 0%;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 15px rgba(100, 200, 255, 0.6);
+        }
+
+        .loading-text {
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: #64c8ff;
+            letter-spacing: 2px;
+        }
+
+        .loading-percent {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #64c8ff;
+            margin-top: 1rem;
+        }
+
+        /* Car Selection Screen */
+        #carSelectionScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #carSelectionScreen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .car-selection-header {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+        }
+
+        .car-selection-content {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .car-display-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            background: rgba(100, 200, 255, 0.05);
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #carPreviewCanvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .car-stats-panel {
+            flex: 1;
+            padding: 2rem;
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            border-radius: 15px;
+        }
+
+        .car-name {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: #64c8ff;
+        }
+
+        .stat {
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(100, 200, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 200, 255, 0.2);
+        }
+
+        .stat-value {
+            height: 100%;
+            background: linear-gradient(90deg, #64c8ff, #00ff88);
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(100, 200, 255, 0.5);
+        }
+
+        .select-car-btn {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 2rem;
+            background: linear-gradient(135deg, #64c8ff, #00ff88);
+            border: none;
+            border-radius: 10px;
+            color: #0a0e27;
+            font-weight: 900;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .select-car-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(100, 200, 255, 0.4);
+        }
+
+        .select-car-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .car-selector {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .car-selector-btn {
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            background: rgba(100, 200, 255, 0.05);
+            border-radius: 10px;
+            color: #64c8ff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 900;
+        }
+
+        .car-selector-btn.active {
+            background: linear-gradient(135deg, #64c8ff, #00ff88);
+            color: #0a0e27;
+            box-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+        }
+
+        .car-selector-btn:hover {
+            border-color: rgba(100, 200, 255, 0.6);
+            background: rgba(100, 200, 255, 0.1);
+        }
+
+        /* Game HUD */
+        .game-hud {
+            position: fixed;
+            z-index: 100;
+            font-family: 'Outfit', monospace;
+            color: #64c8ff;
+            text-shadow: 0 0 10px rgba(100, 200, 255, 0.5);
+        }
+
+        .speedometer {
+            top: 20px;
+            right: 20px;
+            background: rgba(10, 14, 39, 0.8);
+            padding: 1.5rem;
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            border-radius: 15px;
+            min-width: 180px;
+        }
+
+        .speed-value {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .speed-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .minimap {
+            bottom: 20px;
+            right: 20px;
+            width: 200px;
+            height: 200px;
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .minimap canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .coins-counter {
+            top: 20px;
+            left: 20px;
+            background: rgba(10, 14, 39, 0.8);
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .nitro-meter {
+            top: 120px;
+            left: 20px;
+            background: rgba(10, 14, 39, 0.8);
+            padding: 1rem;
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            border-radius: 10px;
+            width: 200px;
+        }
+
+        .nitro-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(100, 200, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(100, 200, 255, 0.2);
+        }
+
+        .nitro-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b00, #ffaa00);
+            width: 100%;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px rgba(255, 170, 0, 0.6);
+        }
+
+        .position-counter {
+            top: 220px;
+            left: 20px;
+            background: rgba(10, 14, 39, 0.8);
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 900;
+        }
+
+        .pause-btn {
+            top: 20px;
+            right: 220px;
+            background: rgba(100, 200, 255, 0.2);
+            border: 2px solid rgba(100, 200, 255, 0.5);
+            color: #64c8ff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 900;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .pause-btn:hover {
+            background: rgba(100, 200, 255, 0.4);
+            box-shadow: 0 0 15px rgba(100, 200, 255, 0.5);
+        }
+
+        /* Mobile Controls */
+        .mobile-controls {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .control-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(100, 200, 255, 0.3);
+            border: 2px solid rgba(100, 200, 255, 0.6);
+            color: #64c8ff;
+            font-weight: 900;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:active {
+            background: rgba(100, 200, 255, 0.6);
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-controls {
+                display: flex;
+                flex-wrap: wrap;
+                width: 160px;
+                justify-content: center;
+            }
+
+            .control-btn {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* Pause Menu */
+        #pauseMenu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.9);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #pauseMenu.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .pause-menu-content {
+            text-align: center;
+        }
+
+        .pause-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            color: #64c8ff;
+            text-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+        }
+
+        .pause-menu-btn {
+            display: block;
+            width: 250px;
+            padding: 1rem;
+            margin: 1rem auto;
+            background: rgba(100, 200, 255, 0.2);
+            border: 2px solid rgba(100, 200, 255, 0.5);
+            color: #64c8ff;
+            font-weight: 900;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pause-menu-btn:hover {
+            background: rgba(100, 200, 255, 0.4);
+            box-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+        }
+
+        .pause-menu-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen">
+        <div class="loading-logo">SHADOW<span>FORGE</span></div>
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+        </div>
+        <div class="loading-percent">1%</div>
+        <div class="loading-text">INITIALIZING ENGINE...</div>
+    </div>
+
+    <!-- Car Selection Screen -->
+    <div id="carSelectionScreen" class="hidden">
+        <div class="car-selection-header">SELECT YOUR RIDE</div>
+        <div class="car-selection-content">
+            <div class="car-display-area">
+                <canvas id="carPreviewCanvas"></canvas>
+            </div>
+            <div class="car-stats-panel">
+                <div class="car-name" id="carNameDisplay">Sports Car</div>
+                <div class="stat">
+                    <div class="stat-label">Speed</div>
+                    <div class="stat-bar">
+                        <div class="stat-value" id="speedStat" style="width: 70%;"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Acceleration</div>
+                    <div class="stat-bar">
+                        <div class="stat-value" id="accelStat" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Handling</div>
+                    <div class="stat-bar">
+                        <div class="stat-value" id="handlingStat" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Boost</div>
+                    <div class="stat-bar">
+                        <div class="stat-value" id="boostStat" style="width: 65%;"></div>
+                    </div>
+                </div>
+                <button class="select-car-btn" onclick="startGame()">SELECT CAR & RACE</button>
+                <div class="car-selector" id="carSelector"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Game HUD -->
+    <div class="coins-counter game-hud">🪙 <span id="coinsCount">0</span></div>
+    <div class="nitro-meter game-hud">
+        <div style="font-size: 0.9rem; font-weight: 900; margin-bottom: 0.5rem;">NITRO</div>
+        <div class="nitro-bar">
+            <div class="nitro-fill" id="nitroFill"></div>
+        </div>
+    </div>
+    <div class="position-counter game-hud">
+        Pos: <span id="position">1</span>/4
+    </div>
+    <div class="speedometer game-hud">
+        <div class="speed-value" id="speedometer">0</div>
+        <div class="speed-label">KM/H</div>
+    </div>
+    <div class="minimap game-hud">
+        <canvas id="minimapCanvas"></canvas>
+    </div>
+    <button class="pause-btn game-hud" onclick="togglePause()">PAUSE</button>
+
+    <!-- Mobile Controls -->
+    <div class="mobile-controls">
+        <button class="control-btn" data-control="left">⬅</button>
+        <button class="control-btn" data-control="right">➡</button>
+        <button class="control-btn" data-control="accelerate">⬆</button>
+        <button class="control-btn" data-control="brake">⬇</button>
+        <button class="control-btn" data-control="nitro">⚡</button>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pauseMenu">
+        <div class="pause-menu-content">
+            <div class="pause-title">PAUSED</div>
+            <button class="pause-menu-btn" onclick="resumeGame()">Resume Game</button>
+            <button class="pause-menu-btn" onclick="returnToMenu()">Return to Menu</button>
+        </div>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Game Scripts -->
+    <script src="js/racing-engine/config.js"></script>
+    <script src="js/racing-engine/scene-builder.js"></script>
+    <script src="js/racing-engine/car-physics.js"></script>
+    <script src="js/racing-engine/car-models.js"></script>
+    <script src="js/racing-engine/controls.js"></script>
+    <script src="js/racing-engine/camera-system.js"></script>
+    <script src="js/racing-engine/hud.js"></script>
+    <script src="js/racing-engine/gameobjects.js"></script>
+    <script src="js/racing-engine/ai-traffic.js"></script>
+    <script src="js/racing-engine/game-loop.js"></script>
+    <script src="js/racing-engine/main.js"></script>
+</body>
+</html>
